@@ -1,0 +1,15 @@
+# METAraffle Project TODO
+
+## Core Features
+- [x] Wallet authentication (MetaMask + Coinbase Wallet)
+- [x] Raffle creation form with prize, price, duration, max participants
+- [x] Browse page with active raffles and filters
+- [x] Join raffle with ticket purchase
+- [x] Raffle detail page with participants, countdown, prize info
+- [x] Automatic winner selection with verifiable randomness
+- [x] User dashboard (created raffles, joined raffles, win history)
+- [x] Base L2 blockchain integration
+- [x] 5% fee collection to 0xdF716e29b299775Dbc7A0C72AeD5B72bcACa57Cf
+- [x] Real-time status updates and countdown timers
+- [x] Responsive design (mobile + desktop)
+- [x] Purple gradient theme matching existing branding

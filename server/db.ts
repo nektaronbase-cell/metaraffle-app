@@ -1,11 +1,10 @@
-import { eq } from "drizzle-orm";
+import { eq, and, gte, desc, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, raffles, tickets, InsertRaffle, InsertTicket } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -35,7 +34,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     const updateSet: Record<string, unknown> = {};
 
-    const textFields = ["name", "email", "loginMethod"] as const;
+    const textFields = ["name", "email", "loginMethod", "walletAddress"] as const;
     type TextField = (typeof textFields)[number];
 
     const assignNullable = (field: TextField) => {
@@ -89,4 +88,116 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function updateUserWallet(userId: number, walletAddress: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(users).set({ walletAddress }).where(eq(users.id, userId));
+}
+
+// Raffle queries
+export async function createRaffle(raffle: InsertRaffle) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(raffles).values(raffle);
+  return result[0].insertId;
+}
+
+export async function getActiveRaffles() {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const now = new Date();
+  return db.select().from(raffles)
+    .where(and(
+      eq(raffles.status, "active"),
+      gte(raffles.endsAt, now)
+    ))
+    .orderBy(desc(raffles.createdAt));
+}
+
+export async function getRaffleById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(raffles).where(eq(raffles.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getRafflesByCreator(creatorId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(raffles)
+    .where(eq(raffles.creatorId, creatorId))
+    .orderBy(desc(raffles.createdAt));
+}
+
+export async function updateRaffleParticipants(raffleId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(raffles)
+    .set({ 
+      currentParticipants: sql`currentParticipants + 1`,
+      updatedAt: new Date()
+    })
+    .where(eq(raffles.id, raffleId));
+}
+
+export async function completeRaffle(raffleId: number, winnerId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(raffles)
+    .set({ 
+      status: "completed",
+      winnerId,
+      updatedAt: new Date()
+    })
+    .where(eq(raffles.id, raffleId));
+}
+
+// Ticket queries
+export async function createTicket(ticket: InsertTicket) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(tickets).values(ticket);
+  return result[0].insertId;
+}
+
+export async function getTicketsByRaffle(raffleId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(tickets).where(eq(tickets.raffleId, raffleId));
+}
+
+export async function getTicketsByUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  return db.select().from(tickets)
+    .where(eq(tickets.userId, userId))
+    .orderBy(desc(tickets.purchasedAt));
+}
+
+export async function getUserRaffles(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  // Get unique raffle IDs from user's tickets
+  const userTickets = await db.select({ raffleId: tickets.raffleId })
+    .from(tickets)
+    .where(eq(tickets.userId, userId));
+  
+  const raffleIds = Array.from(new Set(userTickets.map(t => t.raffleId)));
+  
+  if (raffleIds.length === 0) return [];
+  
+  return db.select().from(raffles)
+    .where(sql`${raffles.id} IN (${sql.join(raffleIds.map(id => sql`${id}`), sql`, `)})`)
+    .orderBy(desc(raffles.createdAt));
+}
