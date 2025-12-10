@@ -37,3 +37,18 @@
 - [x] Test MetaMask connection
 - [x] Test Coinbase Wallet connection
 - [x] Update all pages to use fixed wallet hook
+
+## Farcaster Mini App Integration
+- [x] Read Farcaster publishing documentation
+- [x] Configure Farcaster Frame metadata
+- [x] Add Farcaster authentication
+- [x] Implement Farcaster user context
+- [ ] Test in Warpcast
+- [ ] Publish to Farcaster
+
+## Vercel Deployment
+- [ ] Prepare project for Vercel
+- [ ] Deploy to Vercel
+- [ ] Get production URL
+- [ ] Update Farcaster manifest with production domain
+- [ ] Verify ownership on Farcaster

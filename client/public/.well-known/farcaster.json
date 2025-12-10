@@ -1,0 +1,29 @@
+{
+  "miniapp": {
+    "version": "1",
+    "name": "METAraffle",
+    "iconUrl": "https://3000-ir8mayxi57cbsyyhjme12-98a3f46e.manusvm.computer/icon.png",
+    "homeUrl": "https://3000-ir8mayxi57cbsyyhjme12-98a3f46e.manusvm.computer",
+    "splashImageUrl": "https://3000-ir8mayxi57cbsyyhjme12-98a3f46e.manusvm.computer/splash.png",
+    "splashBackgroundColor": "#8B5CF6",
+    "subtitle": "Provably fair raffles on Base",
+    "description": "Create transparent raffles with automatic winner selection and verifiable randomness on Base L2 blockchain. Join raffles and win prizes with 100% on-chain transparency.",
+    "primaryCategory": "finance",
+    "tags": [
+      "raffle",
+      "blockchain",
+      "base",
+      "web3",
+      "crypto"
+    ],
+    "tagline": "Fair raffles on Base L2",
+    "ogTitle": "METAraffle - Fair Raffles on Base",
+    "ogDescription": "Provably fair raffles on Base L2 blockchain with automatic winner selection",
+    "requiredChains": [
+      "eip155:8453"
+    ],
+    "requiredCapabilities": [
+      "wallet.getEthereumProvider"
+    ]
+  }
+}
