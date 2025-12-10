@@ -21,3 +21,13 @@
 - [x] Verify contract on BaseScan
 - [x] Update frontend to use deployed contract
 - [x] Test end-to-end contract interaction
+
+## Contract Integration & Enhancements
+- [x] Update Create Raffle page to call smart contract
+- [x] Update Browse Raffles to read from contract
+- [x] Update Join Raffle to purchase tickets via contract
+- [x] Add transaction status tracking with toast notifications
+- [x] Add BaseScan links for transaction transparency
+- [x] Create admin panel for fee monitoring
+- [x] Add contract statistics dashboard
+- [x] Add emergency pause functionality

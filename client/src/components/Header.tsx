@@ -15,6 +15,7 @@ export function Header() {
     { href: '/browse', label: 'Browse' },
     { href: '/create', label: 'Create' },
     { href: '/dashboard', label: 'Dashboard' },
+    { href: '/admin', label: 'Admin' },
   ];
 
   return (

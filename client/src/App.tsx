@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { Header } from "./components/Header";
 import Home from "./pages/Home";
+import Admin from "./pages/Admin";
 import BrowseRaffles from "./pages/BrowseRaffles";
 import CreateRaffle from "./pages/CreateRaffle";
 import RaffleDetail from "./pages/RaffleDetail";
@@ -17,6 +18,7 @@ function Router() {
       <Header />
       <Switch>
         <Route path={"/"} component={Home} />
+        <Route path={"/admin"} component={Admin} />
         <Route path={"/browse"} component={BrowseRaffles} />
         <Route path={"/create"} component={CreateRaffle} />
         <Route path={"/raffle/:id"} component={RaffleDetail} />
