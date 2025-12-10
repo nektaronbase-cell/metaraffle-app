@@ -47,7 +47,7 @@
 - [ ] Publish to Farcaster
 
 ## Vercel Deployment
-- [ ] Prepare project for Vercel
+- [x] Prepare project for Vercel
 - [ ] Deploy to Vercel
 - [ ] Get production URL
 - [ ] Update Farcaster manifest with production domain
