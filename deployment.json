@@ -1,0 +1,9 @@
+{
+  "address": "0xf6dd6970d296cB6fA13252A76F9feD7ec4Bf14DF",
+  "deployer": "0xaab7004cFeBFc7Af01A7EE370e102cA2F29F6214",
+  "feeCollector": "0xaab7004cFeBFc7Af01A7EE370e102cA2F29F6214",
+  "feePercentage": 5,
+  "network": "base",
+  "chainId": 8453,
+  "deployedAt": "2025-12-10T13:12:18.256Z"
+}
