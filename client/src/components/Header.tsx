@@ -2,12 +2,14 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/_core/hooks/useAuth';
 import { getLoginUrl } from '@/const';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Wallet } from 'lucide-react';
+import { useWallet } from '@/hooks/useWallet';
 import { useState } from 'react';
 
 export function Header() {
   const [location] = useLocation();
   const { user, isAuthenticated, logout } = useAuth();
+  const { address, isConnected, connectWallet, disconnectWallet } = useWallet();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -48,18 +50,22 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          {isAuthenticated ? (
+          {isConnected ? (
             <>
-              <span className="text-sm text-muted-foreground">
-                {user?.name || user?.email}
-              </span>
-              <Button variant="outline" size="sm" onClick={() => logout()}>
-                Sign Out
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-muted">
+                <Wallet className="h-4 w-4 text-primary" />
+                <span className="text-sm font-mono">
+                  {address?.slice(0, 6)}...{address?.slice(-4)}
+                </span>
+              </div>
+              <Button variant="outline" size="sm" onClick={disconnectWallet}>
+                Disconnect
               </Button>
             </>
           ) : (
-            <Button asChild size="sm">
-              <a href={getLoginUrl()}>Sign In</a>
+            <Button size="sm" onClick={() => connectWallet('metamask')}>
+              <Wallet className="mr-2 h-4 w-4" />
+              Connect Wallet
             </Button>
           )}
         </div>
@@ -90,27 +96,38 @@ export function Header() {
                 </a>
               </Link>
             ))}
-            <div className="pt-4 border-t">
-              {isAuthenticated ? (
+            <div className="pt-4 border-t space-y-3">
+              {isConnected ? (
                 <>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {user?.name || user?.email}
-                  </p>
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-md bg-muted">
+                    <Wallet className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-mono">
+                      {address?.slice(0, 6)}...{address?.slice(-4)}
+                    </span>
+                  </div>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => {
-                      logout();
+                      disconnectWallet();
                       setMobileMenuOpen(false);
                     }}
                     className="w-full"
                   >
-                    Sign Out
+                    Disconnect Wallet
                   </Button>
                 </>
               ) : (
-                <Button asChild size="sm" className="w-full">
-                  <a href={getLoginUrl()}>Sign In</a>
+                <Button 
+                  size="sm" 
+                  className="w-full"
+                  onClick={() => {
+                    connectWallet('metamask');
+                    setMobileMenuOpen(false);
+                  }}
+                >
+                  <Wallet className="mr-2 h-4 w-4" />
+                  Connect Wallet
                 </Button>
               )}
             </div>

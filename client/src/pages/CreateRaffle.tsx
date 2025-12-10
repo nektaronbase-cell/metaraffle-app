@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { trpc } from '@/lib/trpc';
 import { toast } from 'sonner';
 import { useWallet } from '@/hooks/useWallet';
+import { WalletConnect } from '@/components/WalletConnect';
 import { useContract } from '@/hooks/useContract';
 import { Loader2 } from 'lucide-react';
 import { parseEther } from 'ethers';
@@ -107,31 +108,10 @@ export default function CreateRaffle() {
 
   if (!isConnected) {
     return (
-      <div className="container max-w-2xl py-12">
-        <Card>
-          <CardHeader>
-            <CardTitle>Connect Wallet</CardTitle>
-            <CardDescription>
-              You need to connect your wallet to create a raffle on Base L2
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Button 
-              onClick={() => connectWallet('metamask')}
-              className="w-full"
-            >
-              Connect MetaMask
-            </Button>
-            <Button 
-              onClick={() => connectWallet('coinbase')}
-              variant="outline"
-              className="w-full"
-            >
-              Connect Coinbase Wallet
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <WalletConnect 
+        title="Connect Wallet to Create Raffle"
+        description="You need to connect your wallet to create a raffle on Base L2"
+      />
     );
   }
 
